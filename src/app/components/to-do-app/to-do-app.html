@@ -1,0 +1,53 @@
+<div class="container mt-5">
+
+  <h1 class="text-center mb-4">
+    <i class="fas fa-check-circle"></i> Todo Master
+  </h1>
+
+  <div class="input-group mb-4">
+
+    <input
+      type="text"
+      class="form-control"
+      placeholder="What needs to be done?"
+      [(ngModel)]="newItem.todoItem"
+    >
+
+    <button class="btn btn-primary" (click)="addTodoItem()">
+      <i class="fas fa-plus"></i> Add
+    </button>
+
+  </div>
+
+  <div class="list-group">
+
+    <div
+      *ngFor="let item of todoList"
+      class="list-group-item d-flex justify-content-between align-items-center"
+      [ngClass]="{'list-group-item-success': item.status === 'Completed'}"
+    >
+
+      <div>
+
+        <input
+          type="checkbox"
+          (change)="toggleStatus(item)"
+          [checked]="item.status === 'Completed'"
+        >
+
+        <span class="ms-2">{{item.todoItem}}</span>
+
+      </div>
+
+      <button
+        class="btn btn-danger btn-sm"
+        (click)="deleteItem(item.todoItemId)"
+      >
+        <i class="fas fa-trash"></i>
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

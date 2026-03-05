@@ -1,23 +1,21 @@
-import { TestBed } from '@angular/core/testing';
-import { App } from './app';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ToDoAppComponent } from './components/to-do-app/to-do-app';
 
-describe('App', () => {
+describe('ToDoAppComponent', () => {
+  let component: ToDoAppComponent;
+  let fixture: ComponentFixture<ToDoAppComponent>;
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [App],
+      imports: [ToDoAppComponent], // standalone component
     }).compileComponents();
-  });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
+    fixture = TestBed.createComponent(ToDoAppComponent);
+    component = fixture.componentInstance;
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, todoApp');
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
   });
 });
